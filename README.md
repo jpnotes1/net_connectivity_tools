@@ -1,146 +1,207 @@
-# net_connectivity_tools
-net_connectivity_tools
-+-------------------------------------------------+
-|           NET_CONNECTIVITY_TOOLS                |
-+-------------------------------------------------+
-Author: Steven Lizama / Authorship Studios
-Company: authorshipstudios@gmail.com
-License: MIT License | You may freely distribute these scripts, but please keep this README and attribution intact.
-Version: v1.2
-Date: 2026-06-18
+---
+project: "Net Connectivity Tools"
+project_id: "ASI-SW-001"
+author: "Steven Lizama"
+publisher: "Authorship Studios"
+version: "1.2"
+release_date: "2026-06-18"
+status: "stable"
+category: "software"
+subcategory: "network diagnostics"
+platform: "Windows 10 and Windows 11"
+license: "MIT"
+repository: "https://github.com/jpnotes1/net_connectivity_tools/"
+distribution: "official"
+---
 
+# Net Connectivity Tools
 
-A set of lightweight Windows batch scripts for monitoring and troubleshooting home network connectivity.
-These tools help detect when your LAN or internet is down and automate waiting for your network to come online.
+**Official Distribution | Version 1.2**
 
-+----------------------------+
-|   Official Distribution    |
-+----------------------------+
+Copyright (c) 2026 Steven Lizama / Authorship Studios
 
+Contact: authorshipstudios@gmail.com
 
-The official archive contains only the following files: 
+License: MIT License. You may freely distribute these scripts, but please keep this README and attribution intact.
 
-net_connectivity_tools_v1.2.zip
+## 1. Project Description
 
-  license.txt
-  net_internetout.bat
-  net_lanup.bat
-  net_routerup.bat
-  net_wait.nat
-  net_wificheck.bat
-  netico.ico
-  netlist.bat
-  readme.txt
+Net Connectivity Tools is a collection of lightweight Windows batch scripts for monitoring and troubleshooting home network connectivity.
 
-There are no executables (.exe), installers, background services, or hidden components included.
+The toolkit helps users identify network connectivity problems, monitor network recovery, and diagnose connectivity across the wireless adapter, local network, router, and internet connection.
 
-If you download a version that contains additional files, modified scripts, or executables, it is not an official release.
+The tools are designed for home users, general troubleshooting, and simple network automation.
 
-Please download only from this GitHub repository:
+## 2. Official Distribution
+
+The official software distribution is:
+
+`net_connectivity_tools_v1.2.zip`
+
+The official archive contains the following files:
+
+| Filename | Description |
+|---|---|
+| license.txt | MIT License |
+| net_internetout.bat | Home Internet Recovery Monitor |
+| net_lanup.bat | LAN Connectivity Check |
+| net_routerup.bat | Router Connectivity Check |
+| net_wait.bat | Network Availability Wait Tool |
+| net_wificheck.bat | Wi-Fi Adapter Diagnostics |
+| netico.ico | Application Icon |
+| netlist.bat | Interactive Tool Launcher |
+| readme.txt | User Guide |
+
+There are no executable (.exe) files, installers, background services, or hidden components included.
+
+If a downloaded package contains additional files, modified scripts, or executables, it is not an official release.
+
+Official repository:
+
 https://github.com/jpnotes1/net_connectivity_tools/
 
-+----------------------------+
-|        Update	             |
-+----------------------------+
+## 3. Features and Capabilities
 
-Net Connectivity Tools v1.2 Update
+### 3.1 Internet Recovery Monitoring
 
-New Frontend Launcher
+**File:** `net_internetout.bat`
 
-netlist.bat has been upgraded from a simple file listing utility to an interactive frontend for the Net Connectivity Tools suite.
-Tool descriptions are displayed directly in the menu.
-Selected tools automatically return to the menu when complete.
-Provides a centralized entry point for all network diagnostics.
+Full Home Internet Recovery Monitor.
 
-Enhanced Router Diagnostics
+- Waits for router availability.
+- Displays assigned IP information.
+- Checks internet connectivity.
+- Displays ISP support numbers when internet connectivity is unavailable.
+- Provides automated network recovery monitoring.
 
-net_routerup.bat now performs automatic default gateway detection.
-Displays the detected gateway before testing connectivity.
-Improved troubleshooting output for gateway-related issues.
+### 3.2 LAN Diagnostics
 
-Added advisory message when a 10.x.x.x private network is detected.
-Added detection of common VPN and tunnel adapters including TAP, WireGuard, Wintun, OpenVPN, NordVPN, Proton VPN, and ExpressVPN.
-Displays guidance to verify VPN status when a potential VPN adapter is detected. Improved visibility of ping results and connectivity status.
+**File:** `net_lanup.bat`
 
-Wi-Fi adapter status
-Added net_wificheck.bat to the Net Connectivity Tools suite.
-Displays wireless adapter status, connection state, network name (SSID), signal strength, and radio information directly from Windows.
-Provides a quick way to verify Wi-Fi connectivity before troubleshooting LAN, router, or internet issues.
+Quick local network connectivity check.
 
-Expands the toolkit's diagnostic coverage to include the wireless adapter layer. Supports a structured troubleshooting workflow: Wi-Fi → LAN → Router → Internet.
+- Tests LAN availability.
+- Reports whether the LAN is up or down.
 
-Added a beep for net_wait and net_internetout
+### 3.3 Router Diagnostics
 
-General Improvements
+**File:** `net_routerup.bat`
 
-Better user guidance during troubleshooting.
-Clearer network status reporting.
-Improved usability for home, business, and VPN-connected environments.
+Router connectivity monitoring.
 
-+----------------------------+
-|        TOOLS OVERVIEW      |
-+----------------------------+
+- Automatically detects the default gateway.
+- Displays the detected gateway.
+- Tests router reachability.
+- Provides improved gateway troubleshooting information.
+- Identifies potential VPN and tunnel adapters, including TAP, WireGuard, Wintun, OpenVPN, NordVPN, Proton VPN, and ExpressVPN.
+- Provides advisory guidance when potential VPN adapters are detected.
 
-net_internetout.bat
-  Full Home Internet Recovery Monitor: waits for router, shows assigned IP, checks internet connectivity,
-  and displays ISP support numbers if internet is down.et
+### 3.4 Network Availability Monitoring
 
-net_lanup.bat
-  Quick LAN check: prints "LAN is up" or "LAN is down".
+**File:** `net_wait.bat`
 
-net_routerup.bat
-  Router wait loop: waits until the router is reachable before proceeding.
+Waits for internet connectivity to become available.
 
-net_wait.bat
-  Internet wait loop: waits until internet is reachable and prints "Network is up".
+- Monitors network availability.
+- Waits until internet connectivity is restored.
+- Displays network availability status.
+- Includes an audible notification.
 
-netlist.bat
-  Tool launcher and menu system for the Net Connectivity Tools package.
+### 3.5 Wi-Fi Diagnostics
 
-  Provides a simple interactive menu that lists available network utilities, displays a brief description of each   tool, launches selected diagnostics, and automatically returns to the menu when a task is complete.
+**File:** `net_wificheck.bat`
 
-  Functions as the primary entry point for the toolkit and helps users quickly access LAN, router, internet, and   recovery monitoring tools without memorizing file names.
+Wireless adapter status and diagnostics.
 
-+----------------------------+
-|        REQUIREMENTS        |
-+----------------------------+
+- Displays wireless adapter status.
+- Reports connection state.
+- Displays network name (SSID).
+- Reports signal strength.
+- Displays available wireless radio information.
 
-- Windows 10 or 11
-- PowerShell (default on modern Windows)
-- Basic knowledge of running .bat files
+### 3.6 Interactive Frontend Launcher
 
-+----------------------------+
-|          USAGE             |
-+----------------------------+
+**File:** `netlist.bat`
 
-1. Download or place the .bat scripts in a folder.
-2. Double-click the desired script or run from Command Prompt.
+Centralized launcher for the Net Connectivity Tools suite.
 
-Examples:
+- Displays an interactive menu.
+- Lists available network utilities.
+- Provides descriptions of individual tools.
+- Launches selected diagnostics.
+- Automatically returns users to the menu when tasks are completed.
 
-Check Wi-Fi adapter status and signal information:
-> net_wificheck.bat
+The launcher provides a centralized entry point for the toolkit without requiring users to memorize individual script filenames.
 
-Check LAN status quickly:
-> net_lanup.bat
+## 4. Diagnostic Workflow
 
-Wait until your router is online:
-> net_routerup.bat
+The toolkit provides a structured network troubleshooting sequence:
 
-Wait until internet connectivity is restored:
-> net_wait.bat
+**Wi-Fi → LAN → Router → Internet**
 
-Full internet recovery monitor with ISP alert:
-> net_internetout.bat
+This sequence helps users identify where connectivity problems may be occurring.
 
-Check W
+The individual utilities can also be operated independently.
 
-+----------------------------+
-|           NOTES            |
-+----------------------------+
-- net_internetout.bat is the most comprehensive tool; the others can be used independently for quick checks or automation.
-- Modify ISP numbers in net_internetout.bat to match your providers.
+## 5. System Requirements
+
+- Microsoft Windows 10 or Windows 11.
+- PowerShell (included with modern Windows installations).
+- Ability to run Windows batch (.bat) files.
+
+## 6. Installation
+
+1. Download the official ZIP archive.
+2. Extract the archive into a folder.
+3. Run `netlist.bat` to open the interactive launcher.
+4. Select the desired diagnostic tool.
+
+No installation procedure is required.
+
+## 7. Usage
+
+Individual tools can also be launched directly.
+
+| Task | Command |
+|---|---|
+| Check Wi-Fi adapter status | `net_wificheck.bat` |
+| Check LAN connectivity | `net_lanup.bat` |
+| Check router availability | `net_routerup.bat` |
+| Wait for internet connectivity | `net_wait.bat` |
+| Monitor internet recovery | `net_internetout.bat` |
+| Open the interactive launcher | `netlist.bat` |
+
+## 8. General Notes
+
+- `net_internetout.bat` is the most comprehensive monitoring tool.
+- Individual utilities can be used independently.
+- ISP support numbers in `net_internetout.bat` can be modified to match the user's provider.
 - Scripts are lightweight and do not require installation.
 
+## 9. Version History
 
+### Version 1.2
+Release date: June 18, 2026
 
+- Introduced interactive frontend launcher.
+- Added Wi-Fi adapter diagnostics.
+- Enhanced router and default gateway diagnostics.
+- Added VPN and tunnel adapter detection.
+- Improved troubleshooting guidance and network status reporting.
+- Added audible notifications to network waiting and recovery monitoring tools.
+- Improved usability for home, business, and VPN-connected environments.
+
+### Version 1.0
+Initial release of the Net Connectivity Tools collection.
+
+## 10. Copyright and License
+
+Copyright (c) 2026 Steven Lizama / Authorship Studios.
+
+Distributed under the MIT License.
+
+You may freely distribute these scripts, but please retain the README and attribution.
+
+Official project repository:
+
+https://github.com/jpnotes1/net_connectivity_tools/
