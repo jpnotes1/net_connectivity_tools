@@ -2,6 +2,7 @@
 echo ===== Lan Check =====
 echo.
 
+
 :: Lan Check
 :: Copyright (c) 2026 Steven Lizama / Authorship Studios  All rights reserved.
 :: Released under MIT License
@@ -10,5 +11,3 @@ REM Use at your own risk. The author is not responsible for any system issues or
 @echo off
 powershell -Command "$gw=(Get-NetIPConfiguration).IPv4DefaultGateway.NextHop; if (Test-Connection $gw -Quiet) { Write-Host 'LAN is up' } else { Write-Host 'LAN is down' }"
 pause
-
-

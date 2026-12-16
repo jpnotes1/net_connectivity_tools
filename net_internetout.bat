@@ -3,8 +3,9 @@ setlocal enabledelayedexpansion
 echo ===== Home Internet Recovery Monitor =====
 echo.
 
+
 :: Home Internet Recovery Monitor
-:: Copyright (c) 2026 Steven Lizama / Authorship Studios  All rights reserved.
+:: Copyright (c) 2026 Steven Lizama / Authorship Studios All rights reserved.
 :: Released under MIT License
 REM Use at your own risk. The author is not responsible for any system issues or data loss.
 
@@ -79,9 +80,6 @@ if errorlevel 1 (
 )
 
 echo Internet is reachable!
-
+powershell -c "[console]::beep(1000,500)"
 :endscript
 pause
-
-
-

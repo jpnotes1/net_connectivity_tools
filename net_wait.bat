@@ -17,7 +17,5 @@ if errorlevel 1 (
     timeout /t 2 >nul
     goto loop
 )
-
+powershell -c "[console]::beep(1000,500)"
 echo Network is up!
-
-
