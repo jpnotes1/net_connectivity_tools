@@ -1,15 +1,13 @@
 # net_connectivity_tools
 net_connectivity_tools
-
 +-------------------------------------------------+
 |           NET_CONNECTIVITY_TOOLS                |
 +-------------------------------------------------+
-
-Copyright (c) 2026 Steven Lizama / Authorship Studios
-Contact: authorshipstudios@gmail.com
+Author: Steven Lizama / Authorship Studios
+Company: authorshipstudios@gmail.com
 License: MIT License | You may freely distribute these scripts, but please keep this README and attribution intact.
-Version: v1
-Date: 2026-01-12
+Version: v1.2
+Date: 2026-06-18
 
 
 A set of lightweight Windows batch scripts for monitoring and troubleshooting home network connectivity.
@@ -22,16 +20,17 @@ These tools help detect when your LAN or internet is down and automate waiting f
 
 The official archive contains only the following files: 
 
-net_connectivity_tools_v1.zip
-	
-  license.txt		MIT License
-  net_internetout.bat	Home Internet Recovery Monitor
-  net_lanup.bat		Lan Check
-  net_routerup.bat	Router Check
-  net_wait.bat		Network Wait Tool
-  netico.ico		Icon
-  netlist.bat		Net Connectivity Tools List
-  readme.txt		Readme
+net_connectivity_tools_v1.2.zip
+
+  license.txt
+  net_internetout.bat
+  net_lanup.bat
+  net_routerup.bat
+  net_wait.nat
+  net_wificheck.bat
+  netico.ico
+  netlist.bat
+  readme.txt
 
 There are no executables (.exe), installers, background services, or hidden components included.
 
@@ -40,7 +39,43 @@ If you download a version that contains additional files, modified scripts, or e
 Please download only from this GitHub repository:
 https://github.com/jpnotes1/net_connectivity_tools/
 
++----------------------------+
+|        Update	             |
++----------------------------+
 
+Net Connectivity Tools v1.2 Update
+
+New Frontend Launcher
+
+netlist.bat has been upgraded from a simple file listing utility to an interactive frontend for the Net Connectivity Tools suite.
+Tool descriptions are displayed directly in the menu.
+Selected tools automatically return to the menu when complete.
+Provides a centralized entry point for all network diagnostics.
+
+Enhanced Router Diagnostics
+
+net_routerup.bat now performs automatic default gateway detection.
+Displays the detected gateway before testing connectivity.
+Improved troubleshooting output for gateway-related issues.
+
+Added advisory message when a 10.x.x.x private network is detected.
+Added detection of common VPN and tunnel adapters including TAP, WireGuard, Wintun, OpenVPN, NordVPN, Proton VPN, and ExpressVPN.
+Displays guidance to verify VPN status when a potential VPN adapter is detected. Improved visibility of ping results and connectivity status.
+
+Wi-Fi adapter status
+Added net_wificheck.bat to the Net Connectivity Tools suite.
+Displays wireless adapter status, connection state, network name (SSID), signal strength, and radio information directly from Windows.
+Provides a quick way to verify Wi-Fi connectivity before troubleshooting LAN, router, or internet issues.
+
+Expands the toolkit's diagnostic coverage to include the wireless adapter layer. Supports a structured troubleshooting workflow: Wi-Fi → LAN → Router → Internet.
+
+Added a beep for net_wait and net_internetout
+
+General Improvements
+
+Better user guidance during troubleshooting.
+Clearer network status reporting.
+Improved usability for home, business, and VPN-connected environments.
 
 +----------------------------+
 |        TOOLS OVERVIEW      |
@@ -51,16 +86,20 @@ net_internetout.bat
   and displays ISP support numbers if internet is down.et
 
 net_lanup.bat
-  LAN check: prints "LAN is up" or "LAN is down".
+  Quick LAN check: prints "LAN is up" or "LAN is down".
 
 net_routerup.bat
-  Router Check: waits until the router is reachable before proceeding.
+  Router wait loop: waits until the router is reachable before proceeding.
 
 net_wait.bat
-  Network Wait tool: waits until internet is reachable and prints "Network is up".
+  Internet wait loop: waits until internet is reachable and prints "Network is up".
 
 netlist.bat
-  Net Connectivity Tools List: lists all net tools in the folder.
+  Tool launcher and menu system for the Net Connectivity Tools package.
+
+  Provides a simple interactive menu that lists available network utilities, displays a brief description of each   tool, launches selected diagnostics, and automatically returns to the menu when a task is complete.
+
+  Functions as the primary entry point for the toolkit and helps users quickly access LAN, router, internet, and   recovery monitoring tools without memorizing file names.
 
 +----------------------------+
 |        REQUIREMENTS        |
@@ -79,9 +118,8 @@ netlist.bat
 
 Examples:
 
-
-Full internet recovery monitor with ISP alert:
-> net_internetout.bat
+Check Wi-Fi adapter status and signal information:
+> net_wificheck.bat
 
 Check LAN status quickly:
 > net_lanup.bat
@@ -92,9 +130,10 @@ Wait until your router is online:
 Wait until internet connectivity is restored:
 > net_wait.bat
 
-List all available net tools in the folder:
-> net_wait.bat
+Full internet recovery monitor with ISP alert:
+> net_internetout.bat
 
+Check W
 
 +----------------------------+
 |           NOTES            |

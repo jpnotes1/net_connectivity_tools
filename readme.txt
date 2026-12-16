@@ -24,7 +24,7 @@ net_connectivity_tools_v1.2.zip
   net_internetout.bat
   net_lanup.bat
   net_routerup.bat
-  net_wait.nat
+  net_wait.bat
   net_wificheck.bat
   netico.ico
   netlist.bat
